@@ -1,13 +1,8 @@
 #!/bin/bash
 
-MODE=$1
-
-if [ "$MODE" = "ci" ]; then
-    docker compose -f .docker/db-ci.yml up -d
-else
-    docker compose -f .docker/db.yml up -d
-fi
-
+# De database komt uit het private image ghcr.io/brp-api/brp-testdata-db
+# (eerst `docker login ghcr.io`). pgAdmin start alleen met --profile tools.
 docker compose \
+    -f .docker/db.yml \
     -f .docker/docker-compose.yml \
     up -d

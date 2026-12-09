@@ -1,13 +1,8 @@
 #!/bin/bash
 
-MODE=$1
-
-if [ "$MODE" = "ci" ]; then
-    docker compose -f .docker/db-ci.yml down --volumes
-else
-    docker compose -f .docker/db.yml down --volumes
-fi
-
+# --profile tools zodat pgadmin ook wordt gestopt wanneer deze lokaal is gestart
 docker compose \
+    -f .docker/db.yml \
     -f .docker/docker-compose.yml \
+    --profile tools \
     down --volumes
